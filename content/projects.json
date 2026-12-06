@@ -288,5 +288,47 @@
         "alt": "Film still 4 from Apoplous"
       }
     ]
+  },
+  {
+    "slug": "triti",
+    "section": "ai-ads",
+    "title": "Triti",
+    "year": "2026",
+    "role": "Director",
+    "format": "AI commercial concept",
+    "image": "./assets/triti-01.jpg",
+    "alt": "A couple in cream coats and a wide white hat outside a minimarket at dusk",
+    "description": "An AI commercial concept for a neighbourhood minimarket.",
+    "summary": "An AI-generated commercial concept for a neighbourhood minimarket: an elegant couple’s evening walk ends at the checkout.",
+    "credits": [
+      {
+        "label": "Direction & AI generation",
+        "value": "Nikolas Roumeliotis"
+      }
+    ],
+    "originalUrl": "",
+    "bunnyVideoId": "cff6feab-cf62-48f8-9397-a9dd1622fdcf",
+    "gallery": []
+  },
+  {
+    "slug": "hush",
+    "section": "ai-ads",
+    "title": "Hush",
+    "year": "2026",
+    "role": "Director",
+    "format": "AI commercial concept",
+    "image": "./assets/hush-01.jpg",
+    "alt": "A librarian raises a finger to her lips in a wood-panelled school library",
+    "description": "An AI commercial concept for Hush chocolate.",
+    "summary": "An AI-generated commercial concept for Hush chocolate: a silent school library, one wrapper, and a room full of open hands.",
+    "credits": [
+      {
+        "label": "Direction & AI generation",
+        "value": "Nikolas Roumeliotis"
+      }
+    ],
+    "originalUrl": "",
+    "bunnyVideoId": "300ffcce-e805-4bcc-a4ff-83d241f0e001",
+    "gallery": []
   }
 ]
