@@ -1,1 +1,70 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="description" content="Nikolas Roumeliotis — Filmmaker / Editor / Digital Artist. Film editing, moving images and creative collaborations, Athens."><title>Film — Nikolas Roumeliotis</title><link rel="stylesheet" href="./styles.css?v=12"><script src="./app.js?v=13" defer></script></head><body data-page="project"><a class="skip-link" href="#main">Skip to content</a><header id="site-header"></header><main id="main" class="project-content"><div id="project-content"></div><noscript><p>Enable JavaScript to view the project credits, or <a href="./work.html">return to the work</a>.</p></noscript></main><footer id="site-footer"></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Project — Nikolas Roumeliotis</title>
+  <meta name="description" content="Film and visual project by Nikolas Roumeliotis — Filmmaker, Editor &amp; Digital Artist based in Athens.">
+  <meta name="theme-color" content="#050506">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <meta property="og:type" content="video.other">
+  <meta property="og:title" content="Project — Nikolas Roumeliotis">
+  <meta property="og:description" content="Selected film and visual work by Nikolas Roumeliotis.">
+  <meta property="og:image" content="https://roumeliotisnikolas.com/assets/showreel-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/v2.css">
+</head>
+<body>
+  <canvas id="darkroom-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="v2-header">
+    <div class="wrap v2-header-inner">
+      <a class="wordmark" href="./index.html#reel" aria-label="Nikolas Roumeliotis, home">
+        <span class="rec-dot" aria-hidden="true"></span>NIKOLAS ROUMELIOTIS
+      </a>
+      <nav class="v2-nav" aria-label="Main navigation">
+        <a class="v2-nav-link" href="./index.html#work" aria-current="page">Work</a>
+        <a class="v2-nav-link" href="./index.html#about">About</a>
+        <a class="v2-nav-link" href="./index.html#practice">Practice</a>
+        <a class="v2-nav-link" href="./index.html#contact">Contact</a>
+        <a class="v2-nav-link" href="https://www.instagram.com/roumeliotisnikolas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@roumeliotisnikolas)">IG ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <article class="v2-project">
+      <div id="project-root" class="wrap">
+        <div class="not-found-box" aria-live="polite">
+          <span class="mono" style="color: var(--text-faint);">LOADING REEL...</span>
+        </div>
+      </div>
+    </article>
+  </main>
+
+  <div id="lightbox" class="lightbox" role="dialog" aria-modal="true" aria-hidden="true" aria-label="Still frame viewer">
+    <button type="button" id="lightbox-close" class="lightbox-close" aria-label="Close viewer">CLOSE ✕</button>
+    <button type="button" id="lightbox-prev" class="lightbox-nav lightbox-prev" aria-label="Previous still">←</button>
+    <img id="lightbox-img" class="lightbox-img" src="./assets/showreel-poster.jpg" alt="">
+    <button type="button" id="lightbox-next" class="lightbox-nav lightbox-next" aria-label="Next still">→</button>
+    <div id="lightbox-caption" class="mono lightbox-caption"></div>
+  </div>
+
+  <footer class="v2-footer">
+    <div class="wrap v2-footer-inner">
+      <span class="mono">© 2026 NIKOLAS ROUMELIOTIS</span>
+      <a class="mono" href="https://www.instagram.com/roumeliotisnikolas/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+      <a class="mono" href="./index.html#contact">LET’S COLLABORATE →</a>
+    </div>
+  </footer>
+
+  <script src="./js/v2.js" defer></script>
+</body>
+</html>

@@ -1,1 +1,489 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#090909"><meta name="description" content="Nikolas Roumeliotis — Filmmaker / Editor / Digital Artist. Film editing, moving images and creative collaborations, Athens."><title>Nikolas Roumeliotis — Filmmaker / Editor / Digital Artist</title><link rel="stylesheet" href="./styles.css?v=12"><script src="./app.js?v=13" defer></script></head><body data-page="home"><a class="skip-link" href="#main">Skip to content</a><header id="site-header"></header><main id="main"><section class="cinema" aria-labelledby="film-title"><div class="cinema-media"><img id="film-image" class="film-image" src="./assets/showreel-poster.jpg" alt="A frame from Nikolas Roumeliotis’s showreel"><div id="film-player" class="film-player" hidden></div><div class="cinema-shade"></div></div><div class="home-identity">Filmmaker / Editor / Digital Artist</div><div class="cinema-title"><h1 id="film-title">SHOWREEL</h1></div></section><div class="cinema-caption"><span id="film-caption">NIKOLAS ROUMELIOTIS / SHOWREEL</span><a id="film-link" href="./work.html">EXPLORE THE WORK </a></div></main><footer id="site-footer"></footer></body></html>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nikolas Roumeliotis — Filmmaker, Editor &amp; Digital Artist</title>
+  <meta name="description" content="Showreel, selected films, generative concepts, and digital art practice of Nikolas Roumeliotis — Athens-based filmmaker, editor, and digital artist.">
+  <meta name="theme-color" content="#050506">
+  <link rel="canonical" href="https://roumeliotisnikolas.com/">
+  <link rel="icon" type="image/svg+xml" href="./assets/favicon.svg">
+
+  <meta property="og:type" content="website">
+  <meta property="og:title" content="Nikolas Roumeliotis — Filmmaker, Editor &amp; Digital Artist">
+  <meta property="og:description" content="Film editing, directing, generative concepts, stop-motion, and real-time visuals — based in Athens.">
+  <meta property="og:url" content="https://roumeliotisnikolas.com/">
+  <meta property="og:image" content="https://roumeliotisnikolas.com/assets/showreel-poster.jpg">
+  <meta name="twitter:card" content="summary_large_image">
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="./css/v2.css">
+</head>
+<body>
+  <canvas id="darkroom-canvas" aria-hidden="true"></canvas>
+  <div class="film-grain" aria-hidden="true"></div>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
+
+  <header class="v2-header">
+    <div class="wrap v2-header-inner">
+      <a class="wordmark" href="#reel" aria-label="Nikolas Roumeliotis, top">
+        <span class="rec-dot" aria-hidden="true"></span>NIKOLAS ROUMELIOTIS
+      </a>
+      <nav class="v2-nav" aria-label="Main navigation">
+        <a class="v2-nav-link" href="#work">Work</a>
+        <a class="v2-nav-link" href="#about">About</a>
+        <a class="v2-nav-link" href="#practice">Practice</a>
+        <a class="v2-nav-link" href="#contact">Contact</a>
+        <a class="v2-nav-link" href="https://www.instagram.com/roumeliotisnikolas/" target="_blank" rel="noopener noreferrer" aria-label="Instagram (@roumeliotisnikolas)">IG ↗</a>
+      </nav>
+    </div>
+  </header>
+
+  <main>
+    <!-- 00 / HERO & SHOWREEL -->
+    <section id="reel" class="v2-hero">
+      <div class="wrap">
+        <div class="hero-meta-strip">
+          <span class="mono">FILMMAKER / EDITOR / DIGITAL ARTIST</span>
+          <span class="mono">ATHENS · 37.98° N 23.72° E</span>
+        </div>
+
+        <h1 class="hero-giant-title">
+          Cinema, <span class="dim">rhythm</span>
+          <span class="line-2">&amp; digital art<span class="period-accent">.</span></span>
+        </h1>
+
+        <div id="reel-frame" class="v2-reel-wrap" role="region" aria-label="Showreel video. Click or press Space to play or pause, M to toggle sound.">
+          <video
+            id="showreel-video"
+            class="v2-reel-video"
+            src="https://vz-356dca02-0a4.b-cdn.net/ce423437-8db9-4624-a4d6-1740bdbd9cc7/play_1080p.mp4"
+            poster="./assets/showreel-poster.jpg"
+            autoplay
+            muted
+            loop
+            playsinline
+            preload="metadata">
+          </video>
+          <div class="v2-reel-fade" aria-hidden="true"></div>
+          <div class="v2-reel-hud">
+            <div class="v2-reel-actions">
+              <button type="button" id="reel-play-btn" class="bracket-btn">[ PAUSE ]</button>
+              <button type="button" id="reel-mute-btn" class="bracket-btn">[ SOUND OFF ]</button>
+            </div>
+            <span id="reel-timecode" class="v2-timecode">TC 00:00:00:00</span>
+          </div>
+          <div class="v2-reel-progress" aria-hidden="true">
+            <div id="reel-progress-fill" class="v2-reel-progress-fill"></div>
+          </div>
+        </div>
+
+        <div class="hero-sub-row">
+          <p class="hero-lead">
+            Athens-based filmmaker, editor, and digital artist — moving between narrative cinema, music videos, generative concepts, stop-motion, and real-time visuals.
+          </p>
+          <a class="editorial-link" href="#work">Explore Selected Work ↓</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- KINETIC MARQUEE TICKER -->
+    <div class="v2-marquee-band" aria-hidden="true">
+      <div class="v2-marquee-track">
+        <span class="marquee-item">Film Editing<span class="dot">•</span></span>
+        <span class="marquee-item">Directing<span class="dot">•</span></span>
+        <span class="marquee-item">TouchDesigner<span class="dot">•</span></span>
+        <span class="marquee-item">Live Visuals<span class="dot">•</span></span>
+        <span class="marquee-item">Generative AI<span class="dot">•</span></span>
+        <span class="marquee-item">MadMapper<span class="dot">•</span></span>
+        <span class="marquee-item">Stop-Motion<span class="dot">•</span></span>
+        <span class="marquee-item">Arduino<span class="dot">•</span></span>
+        <span class="marquee-item">Theatre<span class="dot">•</span></span>
+        <span class="marquee-item">Film Editing<span class="dot">•</span></span>
+        <span class="marquee-item">Directing<span class="dot">•</span></span>
+        <span class="marquee-item">TouchDesigner<span class="dot">•</span></span>
+        <span class="marquee-item">Live Visuals<span class="dot">•</span></span>
+        <span class="marquee-item">Generative AI<span class="dot">•</span></span>
+        <span class="marquee-item">MadMapper<span class="dot">•</span></span>
+        <span class="marquee-item">Stop-Motion<span class="dot">•</span></span>
+        <span class="marquee-item">Arduino<span class="dot">•</span></span>
+        <span class="marquee-item">Theatre<span class="dot">•</span></span>
+      </div>
+    </div>
+
+    <!-- 01 / SELECTED WORK -->
+    <section id="work" class="v2-work" aria-label="Selected work">
+      <div class="wrap">
+        <div class="section-kicker-row">
+          <span class="mono">01 / ARCHIVE — 09 WORKS</span>
+          <span class="mono">HOVER FRAMES FOR MOTION · CLICK TO WATCH</span>
+        </div>
+
+        <h2 class="mega-heading">Selected <span class="dim">Work</span><span class="period-accent">.</span></h2>
+
+        <div class="work-controls-bar">
+          <div class="text-filter-group" role="group" aria-label="Filter projects">
+            <button type="button" class="text-toggle-btn is-active" data-filter="all">All (09)</button>
+            <button type="button" class="text-toggle-btn" data-filter="selected">Films / MV (06)</button>
+            <button type="button" class="text-toggle-btn" data-filter="generative">Generative (03)</button>
+          </div>
+          <div class="text-filter-group" role="group" aria-label="Switch layout">
+            <button type="button" class="text-toggle-btn is-active" data-view="collage">Grid</button>
+            <button type="button" class="text-toggle-btn" data-view="index">Director Index</button>
+          </div>
+        </div>
+
+        <!-- UNIFORM 16:9 GALLERY -->
+        <div id="collage-canvas" class="collage-canvas">
+          <a class="collage-item" data-category="selected" href="./project.html?film=klinon-asti">
+            <div class="collage-media">
+              <img src="./assets/klinon-asti-01.jpg" alt="Two men sit across a table in a neon-lit bar in Klinon Asti" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">Klinon Asti</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">DIRECTOR</span>
+                <span>FILM — WORK IN PROGRESS</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="collage-item" data-category="selected" data-preview-src="https://vz-356dca02-0a4.b-cdn.net/7b95fd8e-e634-408a-94b3-98eb51602726/play_720p.mp4" href="./project.html?film=terra-nova">
+            <div class="collage-media">
+              <img class="crop-bars" src="./assets/terra-01.jpg" alt="A deer stands on a hillside in a frame from Terra Nova" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">Terra Nova</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">CO-DIRECTOR</span>
+                <span>2024 · SHORT FILM</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="collage-item" data-category="selected" data-preview-src="https://vz-356dca02-0a4.b-cdn.net/4c4eb9d4-94d7-414d-ba77-06b4dc6ea50d/play_720p.mp4" href="./project.html?film=how-to-disappear">
+            <div class="collage-media">
+              <img src="./assets/disappear-01.jpg" alt="A silhouetted figure against the sunset in How to Disappear" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">How to Disappear</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">EDITOR</span>
+                <span>2025 · SHORT FILM</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="collage-item" data-category="selected" data-preview-src="https://vz-356dca02-0a4.b-cdn.net/394c71eb-391c-440f-925d-8b201fb4f140/play_720p.mp4" href="./project.html?film=fee-fi-fo-fum">
+            <div class="collage-media">
+              <img src="./assets/fee-01.jpg" alt="A cinematic frame from Fee Fi Fo Fum" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">Fee Fi Fo Fum</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">EDITOR</span>
+                <span>2024 · SHORT FILM</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="collage-item" data-category="selected" href="./project.html?film=hasa">
+            <div class="collage-media">
+              <img class="crop-bars" src="./assets/hasa-still-01.jpg" alt="A blue-lit frame from HASA" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">HASA</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">EDITOR</span>
+                <span>2025 · MUSIC VIDEO · YIANNA TERZI FT. BILLIE KARK</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="collage-item" data-category="selected" href="./project.html?film=apoplous">
+            <div class="collage-media">
+              <img src="./assets/apoplous-01.jpg" alt="A frame from Apoplous" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">Apoplous</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">EDITOR</span>
+                <span>SHORT FILM</span>
+              </div>
+            </div>
+          </a>
+
+          <div id="generative-divider" class="collage-item slot-divider">
+            <span class="mono" style="color: var(--text-faint);">AI RECONSTRUCTIONS &amp; COMMERCIAL CONCEPTS</span>
+            <h3 class="sub-mega-title">Generative <span class="period-accent">/</span> 03</h3>
+          </div>
+
+          <a class="collage-item no-overlap" data-category="generative" href="./project.html?film=zodiac-speaking">
+            <div class="collage-media no-fade">
+              <img src="./assets/zodiac-01.jpg" alt="Forensic graphic cover for This Is the Zodiac Speaking — Part 1" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">Zodiac Speaking</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">DIRECTOR &amp; AI</span>
+                <span>2026 · PART 1 · RECONSTRUCTION</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="collage-item" data-category="generative" href="./project.html?film=triti">
+            <div class="collage-media">
+              <img src="./assets/triti-01.jpg" alt="A couple in cream coats and a wide white hat outside a minimarket at dusk" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">Triti</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">DIRECTOR &amp; AI</span>
+                <span>2026 · COMMERCIAL CONCEPT</span>
+              </div>
+            </div>
+          </a>
+
+          <a class="collage-item" data-category="generative" href="./project.html?film=hush">
+            <div class="collage-media">
+              <img src="./assets/hush-01.jpg" alt="A librarian raises a finger to her lips in a wood-panelled school library" loading="lazy">
+            </div>
+            <div class="collage-caption">
+              <h3 class="collage-title">Hush</h3>
+              <div class="mono collage-meta">
+                <span class="role-accent">DIRECTOR &amp; AI</span>
+                <span>2026 · COMMERCIAL CONCEPT</span>
+              </div>
+            </div>
+          </a>
+        </div>
+
+        <!-- DIRECTOR INDEX WITH CURSOR-FOLLOWING PREVIEW -->
+        <div id="v2-index-list" class="v2-index-list" aria-label="Director project index">
+          <a class="v2-index-row" data-category="selected" data-image="./assets/klinon-asti-01.jpg" data-title="Klinon Asti" href="./project.html?film=klinon-asti">
+            <span class="mono" style="color: var(--text-faint);">01</span>
+            <span class="v2-index-title">Klinon Asti</span>
+            <span class="mono v2-index-role">Director · Film</span>
+            <span class="mono v2-index-year">WIP</span>
+          </a>
+          <a class="v2-index-row" data-category="selected" data-image="./assets/terra-01.jpg" data-title="Terra Nova" href="./project.html?film=terra-nova">
+            <span class="mono" style="color: var(--text-faint);">02</span>
+            <span class="v2-index-title">Terra Nova</span>
+            <span class="mono v2-index-role">Co-director · Short film</span>
+            <span class="mono v2-index-year">2024</span>
+          </a>
+          <a class="v2-index-row" data-category="selected" data-image="./assets/disappear-01.jpg" data-title="How to Disappear" href="./project.html?film=how-to-disappear">
+            <span class="mono" style="color: var(--text-faint);">03</span>
+            <span class="v2-index-title">How to Disappear</span>
+            <span class="mono v2-index-role">Editor · Short film</span>
+            <span class="mono v2-index-year">2025</span>
+          </a>
+          <a class="v2-index-row" data-category="selected" data-image="./assets/fee-01.jpg" data-title="Fee Fi Fo Fum" href="./project.html?film=fee-fi-fo-fum">
+            <span class="mono" style="color: var(--text-faint);">04</span>
+            <span class="v2-index-title">Fee Fi Fo Fum</span>
+            <span class="mono v2-index-role">Editor · Short film</span>
+            <span class="mono v2-index-year">2024</span>
+          </a>
+          <a class="v2-index-row" data-category="selected" data-image="./assets/hasa-still-01.jpg" data-title="HASA" href="./project.html?film=hasa">
+            <span class="mono" style="color: var(--text-faint);">05</span>
+            <span class="v2-index-title">HASA</span>
+            <span class="mono v2-index-role">Editor · Music video</span>
+            <span class="mono v2-index-year">2025</span>
+          </a>
+          <a class="v2-index-row" data-category="selected" data-image="./assets/apoplous-01.jpg" data-title="Apoplous" href="./project.html?film=apoplous">
+            <span class="mono" style="color: var(--text-faint);">06</span>
+            <span class="v2-index-title">Apoplous</span>
+            <span class="mono v2-index-role">Editor · Short film</span>
+            <span class="mono v2-index-year">SHORT</span>
+          </a>
+          <a class="v2-index-row" data-category="generative" data-image="./assets/zodiac-01.jpg" data-title="This Is the Zodiac Speaking — Part 1" href="./project.html?film=zodiac-speaking">
+            <span class="mono" style="color: var(--text-faint);">07</span>
+            <span class="v2-index-title">Zodiac Speaking</span>
+            <span class="mono v2-index-role">Director · AI reconstruction</span>
+            <span class="mono v2-index-year">2026</span>
+          </a>
+          <a class="v2-index-row" data-category="generative" data-image="./assets/triti-01.jpg" data-title="Triti" href="./project.html?film=triti">
+            <span class="mono" style="color: var(--text-faint);">08</span>
+            <span class="v2-index-title">Triti</span>
+            <span class="mono v2-index-role">Director · AI commercial</span>
+            <span class="mono v2-index-year">2026</span>
+          </a>
+          <a class="v2-index-row" data-category="generative" data-image="./assets/hush-01.jpg" data-title="Hush" href="./project.html?film=hush">
+            <span class="mono" style="color: var(--text-faint);">09</span>
+            <span class="v2-index-title">Hush</span>
+            <span class="mono v2-index-role">Director · AI commercial</span>
+            <span class="mono v2-index-year">2026</span>
+          </a>
+        </div>
+
+        <div id="cursor-preview-float" class="cursor-preview-float" aria-hidden="true">
+          <img src="./assets/terra-01.jpg" alt="">
+        </div>
+      </div>
+    </section>
+
+    <!-- 02 / ABOUT -->
+    <section id="about" class="v2-about" aria-label="About Nikolas Roumeliotis">
+      <div class="wrap">
+        <div class="section-kicker-row">
+          <span class="mono">02 / ABOUT</span>
+          <span class="mono">ATHENS, GREECE</span>
+        </div>
+
+        <div class="v2-about-grid">
+          <div class="v2-about-left">
+            <h2 class="v2-about-title">
+              Images.<br>
+              Rhythm.<br>
+              <span class="dim">Connection<span class="period-accent">.</span></span>
+            </h2>
+            <figure class="v2-about-still">
+              <div class="v2-about-still-frame">
+                <img src="./assets/terra-02.jpg" alt="A red-lit silhouette from Terra Nova" loading="lazy">
+              </div>
+              <figcaption class="mono">
+                <span>STILL — TERRA NOVA (2024)</span>
+                <span>ATHENS</span>
+              </figcaption>
+            </figure>
+          </div>
+
+          <div class="v2-about-right">
+            <p class="v2-about-lead">
+              I’m Nikolas Roumeliotis — a filmmaker, editor and digital artist based in Athens.
+            </p>
+            <div class="v2-about-copy">
+              <p>
+                Editing is the core of my work. I’m interested in how a pause or a change in sequence can shift the way a scene feels — collaborating closely with filmmakers and artists to find the right form for each story.
+              </p>
+              <p>
+                My background combines Computer Engineering with film training at Stavrakos Film School and Prague Film School, and I’m currently completing a Master’s in Multimedia &amp; Digital Arts at Ionian University.
+              </p>
+            </div>
+
+            <dl class="open-facts">
+              <div class="open-fact-row">
+                <dt class="mono">Recognition</dt>
+                <dd>Athens International Film Festival · Drama International Short Film Festival</dd>
+              </div>
+              <div class="open-fact-row">
+                <dt class="mono">Education</dt>
+                <dd>Computer Engineering · Stavrakos Film School · Prague Film School · MSc Multimedia &amp; Digital Arts (Ionian Univ.)</dd>
+              </div>
+              <div class="open-fact-row">
+                <dt class="mono">Systems</dt>
+                <dd>TouchDesigner · MadMapper · Arduino</dd>
+              </div>
+            </dl>
+
+            <a class="editorial-link" href="#contact">Let’s talk about your project ↓</a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 03 / COMPACT 3-COLUMN PRACTICE -->
+    <section id="practice" class="v2-practice" aria-label="Practice and capabilities">
+      <div class="wrap">
+        <div class="section-kicker-row">
+          <span class="mono">03 / CAPABILITIES</span>
+          <span class="mono">CINEMA · GENERATIVE · REAL-TIME</span>
+        </div>
+
+        <h2 class="mega-heading">Practice<span class="period-accent">.</span></h2>
+
+        <div class="practice-cols">
+          <article class="practice-col">
+            <div>
+              <span class="mono practice-col-num">01 / SCREEN</span>
+              <h3 class="practice-col-title">Editing &amp; Directing</h3>
+              <p class="practice-col-desc">
+                Narrative short films, music videos, trailers, and theatre — from assembly cut to final rhythm and pacing.
+              </p>
+            </div>
+            <div class="mono inline-tags">
+              <span>Short Films</span>
+              <span>Music Videos</span>
+              <span>Trailers</span>
+            </div>
+          </article>
+
+          <article class="practice-col">
+            <div>
+              <span class="mono practice-col-num">02 / GENERATIVE</span>
+              <h3 class="practice-col-title">AI &amp; Visual Concepts</h3>
+              <p class="practice-col-desc">
+                Commercial concepts, forensic/archival visual reconstructions, and experimental AI-assisted moving image.
+              </p>
+            </div>
+            <div class="mono inline-tags">
+              <span>Commercial Concepts</span>
+              <span>Reconstructions</span>
+              <span>Direction</span>
+            </div>
+          </article>
+
+          <article class="practice-col">
+            <div>
+              <span class="mono practice-col-num">03 / REAL-TIME &amp; R&amp;D</span>
+              <h3 class="practice-col-title">Live Visuals &amp; Stop-Motion</h3>
+              <p class="practice-col-desc">
+                Stage &amp; live performance visuals, projection mapping, tactile stop-motion, and creative-coding R&amp;D.
+              </p>
+            </div>
+            <div class="mono inline-tags">
+              <span>TouchDesigner</span>
+              <span>MadMapper</span>
+              <span>Arduino</span>
+              <span>Stop-Motion</span>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- 04 / CONTACT -->
+    <section id="contact" class="v2-contact" aria-label="Contact">
+      <div class="wrap">
+        <span class="mono" style="color: var(--text-faint);"><span class="rec-dot" aria-hidden="true"></span>04 / OPEN FOR COLLABORATIONS</span>
+        <h2 class="v2-contact-title">Let’s make <span class="dim">something</span><span class="period-accent">.</span></h2>
+
+        <div class="v2-contact-grid">
+          <div>
+            <div class="v2-email-row">
+              <a class="v2-email-link" href="mailto:nikolasroumeliotis@gmail.com">nikolasroumeliotis@gmail.com</a>
+              <button type="button" id="copy-email-btn" class="bracket-btn" data-email="nikolasroumeliotis@gmail.com">[ COPY EMAIL ]</button>
+            </div>
+            <p class="hero-lead">
+              Available for narrative &amp; music video editing, directing, generative visual concepts, stop-motion, and live performance visuals.
+            </p>
+          </div>
+
+          <div class="v2-contact-meta">
+            <div>
+              <div class="mono" style="color: var(--text-faint);">LOCAL TIME</div>
+              <div id="athens-clock" class="mono">ATHENS, GREECE</div>
+            </div>
+            <div>
+              <div class="mono" style="color: var(--text-faint);">INSTAGRAM</div>
+              <a class="editorial-link" href="https://www.instagram.com/roumeliotisnikolas/" target="_blank" rel="noopener noreferrer">@roumeliotisnikolas ↗</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="v2-footer">
+    <div class="wrap v2-footer-inner">
+      <span class="mono">© 2026 NIKOLAS ROUMELIOTIS</span>
+      <a class="mono" href="https://www.instagram.com/roumeliotisnikolas/" target="_blank" rel="noopener noreferrer">INSTAGRAM ↗</a>
+      <a class="mono" href="#reel">BACK TO TOP ↑</a>
+    </div>
+  </footer>
+
+  <script src="./js/v2.js" defer></script>
+</body>
+</html>

@@ -2,7 +2,7 @@
   {
     "slug": "klinon-asti",
     "title": "Klinon Asti",
-    "year": "",
+    "year": "WIP",
     "role": "Director",
     "format": "Film — Work in progress",
     "image": "./assets/klinon-asti-01.jpg",
@@ -45,19 +45,20 @@
     "image": "./assets/terra-01.jpg",
     "alt": "A deer stands on a hillside in a frame from Terra Nova",
     "description": "A world at the edge of transformation.",
-    "summary": "A short film co-directed by Nikolas Roumeliotis and Agelogiorgas. Cinematography by Karolina Apakyan.",
+    "summary": "A short film co-directed by Nikolas Roumeliotis and Aggelogiorgas. Cinematography by Karolina Apakyan.",
     "credits": [
       {
         "label": "Co-direction",
-        "value": "Nikolas Roumeliotis & Agelogiorgas"
+        "value": "Nikolas Roumeliotis & Aggelogiorgas"
       },
       {
         "label": "Cinematography",
         "value": "Karolina Apakyan"
       }
     ],
-    "originalUrl": "https://nikolasroumeliotis9.wixsite.com/nikolasroumeliotis/portfolio-collections/dierected-by/terra-nova",
+    "originalUrl": "",
     "bunnyVideoId": "b294eada-41cc-42ed-aaf7-498aeca73260",
+    "previewVideoId": "7b95fd8e-e634-408a-94b3-98eb51602726",
     "gallery": [
       {
         "image": "./assets/terra-nova-still-01.jpg",
@@ -83,8 +84,7 @@
         "image": "./assets/terra-nova-still-06.jpg",
         "alt": "Film still 6 from Terra Nova"
       }
-    ],
-    "previewVideoId": "7b95fd8e-e634-408a-94b3-98eb51602726"
+    ]
   },
   {
     "slug": "how-to-disappear",
@@ -110,7 +110,7 @@
         "value": "Thomas Zikos"
       }
     ],
-    "originalUrl": "https://nikolasroumeliotis9.wixsite.com/nikolasroumeliotis/portfolio-collections/my-portfolio/how-to-disappear",
+    "originalUrl": "",
     "bunnyVideoId": "f666f902-b651-4d1c-ae78-aa47cc3a2846",
     "previewVideoId": "4c4eb9d4-94d7-414d-ba77-06b4dc6ea50d",
     "gallery": [
@@ -149,8 +149,12 @@
     "image": "./assets/fee-01.jpg",
     "alt": "A cinematic frame from Fee Fi Fo Fum",
     "description": "A dark, playful journey through another world.",
-    "summary": "A short film directed by Ioannis Mylonas, with cinematography by Vasilis Kourfouklas. Featured in Nikolas Roumeliotis’s editing portfolio.",
+    "summary": "A short film directed by Ioannis Mylonas, with cinematography by Vasilis Kourfouklas. Edited by Nikolas Roumeliotis.",
     "credits": [
+      {
+        "label": "Editing",
+        "value": "Nikolas Roumeliotis"
+      },
       {
         "label": "Direction",
         "value": "Ioannis Mylonas"
@@ -160,8 +164,9 @@
         "value": "Vasilis Kourfouklas"
       }
     ],
-    "originalUrl": "https://nikolasroumeliotis9.wixsite.com/nikolasroumeliotis/portfolio-collections/my-portfolio/zofos",
+    "originalUrl": "",
     "bunnyVideoId": "4ece8174-c6a4-4415-a591-209607ee49ec",
+    "previewVideoId": "394c71eb-391c-440f-925d-8b201fb4f140",
     "gallery": [
       {
         "image": "./assets/fee-fi-fo-fum-still-01.jpg",
@@ -187,8 +192,7 @@
         "image": "./assets/fee-fi-fo-fum-still-06.jpg",
         "alt": "Film still 6 from Fee Fi Fo Fum"
       }
-    ],
-    "previewVideoId": "394c71eb-391c-440f-925d-8b201fb4f140"
+    ]
   },
   {
     "slug": "hasa",
@@ -198,12 +202,12 @@
     "format": "Music video",
     "image": "./assets/hasa-still-01.jpg",
     "alt": "A blue-lit frame from HASA",
-    "description": "Yianna Terzi ft Billie Kark",
-    "summary": "Yianna Terzi ft Billie Kark. Directed by Aggelogiorgas, with cinematography by Thomas Zikos and editing by Nikolas Roumeliotis.",
+    "description": "Yianna Terzi ft. Billie Kark",
+    "summary": "Yianna Terzi ft. Billie Kark. Directed by Aggelogiorgas, with cinematography by Thomas Zikos and editing by Nikolas Roumeliotis.",
     "credits": [
       {
         "label": "Artist",
-        "value": "Yianna Terzi ft Billie Kark"
+        "value": "Yianna Terzi ft. Billie Kark"
       },
       {
         "label": "Directed by",
@@ -219,6 +223,7 @@
       }
     ],
     "originalUrl": "https://www.youtube.com/watch?v=3llOCX_Lyes",
+    "originalLinkLabel": "Watch the full music video",
     "bunnyVideoId": "09be36a6-057c-49d2-8b7f-5e4b408f2d52",
     "gallery": [
       {
@@ -245,8 +250,7 @@
         "image": "./assets/hasa-still-06.jpg",
         "alt": "Film still 6 from HASA"
       }
-    ],
-    "originalLinkLabel": "Watch the full music video"
+    ]
   },
   {
     "slug": "apoplous",
@@ -257,7 +261,7 @@
     "image": "./assets/apoplous-01.jpg",
     "alt": "A frame from Apoplous",
     "description": "An elderly man prepares for his final voyage.",
-    "summary": "An elderly man prepares for his final voyage.",
+    "summary": "An elderly man prepares for his final voyage. Directed by Giorgos Polimeropoulos and edited by Nikolas Roumeliotis.",
     "credits": [
       {
         "label": "Directed by",
@@ -286,6 +290,44 @@
       {
         "image": "./assets/apoplous-still-04.jpg",
         "alt": "Film still 4 from Apoplous"
+      }
+    ]
+  },
+  {
+    "slug": "zodiac-speaking",
+    "section": "ai-ads",
+    "title": "This Is the Zodiac Speaking — Part 1",
+    "year": "2026",
+    "role": "Director",
+    "format": "AI visual reconstruction",
+    "image": "./assets/zodiac-01.jpg",
+    "alt": "Forensic graphic cover for This Is the Zodiac Speaking — Part 1",
+    "description": "A generated true-crime visual reconstruction — Part 1.",
+    "summary": "An AI-generated visual reconstruction and narrative experiment exploring archival true-crime imagery, forensic framing, and sound design.",
+    "credits": [
+      {
+        "label": "Direction & AI generation",
+        "value": "Nikolas Roumeliotis"
+      }
+    ],
+    "originalUrl": "",
+    "bunnyVideoId": "0716174a-132a-4f32-aaab-55191c6b8293",
+    "gallery": [
+      {
+        "image": "./assets/zodiac-still-01.jpg",
+        "alt": "John Trudeau Private Detective — Case Files opening screen"
+      },
+      {
+        "image": "./assets/zodiac-still-02.jpg",
+        "alt": "Aerial scan of Lake Herman Rd turnout with forensic markers"
+      },
+      {
+        "image": "./assets/zodiac-still-04.jpg",
+        "alt": "Dithered reconstruction of the gravel turnout scene"
+      },
+      {
+        "image": "./assets/zodiac-still-06.jpg",
+        "alt": "Lake Herman Rd map overlay — 23:14 Driver East"
       }
     ]
   },

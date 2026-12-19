@@ -1,8 +1,4 @@
 .DS_Store
+Thumbs.db
 .env
-.env.*
-!.env.example
-work/
-outputs/
-.credentials/
 *.log
