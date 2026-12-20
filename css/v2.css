@@ -8,8 +8,8 @@
   --bg: #050506;
   --bg-card: #0a0a0c;
   --text: #ece8e1;
-  --text-dim: #a6a097;
-  --text-faint: #8c867e;
+  --text-dim: #b8b2a9;
+  --text-faint: #969087;
   --hairline: rgba(236, 232, 225, 0.14);
   --hairline-strong: rgba(236, 232, 225, 0.32);
   --accent: #d11d24;
@@ -552,9 +552,16 @@ section[id] {
   border-top: 1px solid var(--hairline);
 }
 
-/* Full-width feature card for Zodiac Speaking (eliminates orphan slot & baseline mismatch) */
-.collage-item.is-featured-span {
+.generative-grid {
   grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: clamp(32px, 4vw, 56px) clamp(18px, 2.4vw, 32px);
+  align-items: start;
+}
+
+.generative-grid .collage-title {
+  font-size: clamp(1.65rem, 2.5vw, 2.5rem);
 }
 
 .collage-media {
@@ -597,17 +604,8 @@ section[id] {
   transition: transform 0.85s var(--ease-expo);
 }
 
-/* Crop baked-in letterbox bars cleanly on wide stills */
-.collage-media img.crop-bars {
-  transform: scale(1.16);
-}
-
 .collage-item:hover .collage-media img {
   transform: scale(1.04);
-}
-
-.collage-item:hover .collage-media img.crop-bars {
-  transform: scale(1.2);
 }
 
 .collage-preview-video {
@@ -626,7 +624,7 @@ section[id] {
 .collage-caption {
   position: relative;
   z-index: 4;
-  margin-top: clamp(-28px, -3vw, -42px);
+  margin-top: clamp(-42px, -3vw, -28px);
   padding-left: clamp(12px, 1.8vw, 22px);
   pointer-events: none;
 }
@@ -805,7 +803,7 @@ section[id] {
 
 .v2-about-still-frame {
   overflow: hidden;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 16 / 9;
   background: var(--bg-card);
 }
 
@@ -813,7 +811,6 @@ section[id] {
   width: 100%;
   height: 100%;
   object-fit: cover;
-  transform: scale(1.14);
 }
 
 .v2-about-still figcaption {
@@ -1246,6 +1243,7 @@ section[id] {
 
 @media (max-width: 980px) {
   .collage-canvas,
+  .generative-grid,
   .practice-cols,
   .project-head,
   .project-info-grid,

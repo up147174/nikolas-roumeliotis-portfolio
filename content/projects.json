@@ -42,7 +42,7 @@
     "year": "2024",
     "role": "Co-director",
     "format": "Short film",
-    "image": "./assets/terra-01.jpg",
+    "image": "./assets/terra-01-clean.jpg",
     "alt": "A deer stands on a hillside in a frame from Terra Nova",
     "description": "A world at the edge of transformation.",
     "summary": "A short film co-directed by Nikolas Roumeliotis and Aggelogiorgas. Cinematography by Karolina Apakyan.",
@@ -92,7 +92,7 @@
     "year": "2025",
     "role": "Editor",
     "format": "Short film",
-    "image": "./assets/disappear-01.jpg",
+    "image": "./assets/disappear-01-clean.jpg",
     "alt": "A silhouetted figure against the sunset in How to Disappear",
     "description": "A story told in the spaces between presence and absence.",
     "summary": "A short film edited by Nikolas Roumeliotis, written and directed by Aggelogiorgas. Cinematography by Thomas Zikos.",
@@ -146,7 +146,7 @@
     "year": "2024",
     "role": "Editor",
     "format": "Short film",
-    "image": "./assets/fee-01.jpg",
+    "image": "./assets/fee-01-clean.jpg",
     "alt": "A cinematic frame from Fee Fi Fo Fum",
     "description": "A dark, playful journey through another world.",
     "summary": "A short film directed by Ioannis Mylonas, with cinematography by Vasilis Kourfouklas. Edited by Nikolas Roumeliotis.",
@@ -200,7 +200,7 @@
     "year": "2025",
     "role": "Editor",
     "format": "Music video",
-    "image": "./assets/hasa-still-01.jpg",
+    "image": "./assets/hasa-still-01-clean.jpg",
     "alt": "A blue-lit frame from HASA",
     "description": "Yianna Terzi ft. Billie Kark",
     "summary": "Yianna Terzi ft. Billie Kark. Directed by Aggelogiorgas, with cinematography by Thomas Zikos and editing by Nikolas Roumeliotis.",
@@ -227,7 +227,7 @@
     "bunnyVideoId": "09be36a6-057c-49d2-8b7f-5e4b408f2d52",
     "gallery": [
       {
-        "image": "./assets/hasa-still-01.jpg",
+        "image": "./assets/hasa-still-01-clean.jpg",
         "alt": "Film still 1 from HASA"
       },
       {
