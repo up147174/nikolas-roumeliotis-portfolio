@@ -44,11 +44,16 @@ try {
   await cdp('Page.enable');
   await cdp('Page.bringToFront');
   await cdp('Page.addScriptToEvaluateOnNewDocument', { source: `
-    window.darkroomTest = { frames: 0, firstTime: null, time: null, reaction: 0, scroll: 0 };
+    window.darkroomTest = { frames: 0, firstTime: null, time: null, reaction: 0, scroll: 0, width: 0, height: 0, gpuPasses: 0, passesPerFrame: 0, startupPasses: 0 };
     const names = new WeakMap();
     for (const Type of [WebGLRenderingContext, WebGL2RenderingContext]) {
       const p = Type.prototype;
       const lookup = p.getUniformLocation, write = p.uniform1f;
+      const draw = p.drawArrays;
+      p.drawArrays = function(...args) {
+        if (this.canvas.id === 'darkroom-canvas') window.darkroomTest.gpuPasses++;
+        return draw.apply(this, args);
+      };
       p.getUniformLocation = function(program, name) {
         const location = lookup.call(this, program, name);
         if (location && this.canvas.id === 'darkroom-canvas') names.set(location, name);
@@ -56,7 +61,14 @@ try {
       };
       p.uniform1f = function(location, value) {
         const name = names.get(location), stats = window.darkroomTest;
-        if (name === 'u_scroll') stats.frames++;
+        if (name === 'u_scroll') {
+          stats.width = this.drawingBufferWidth;
+          stats.height = this.drawingBufferHeight;
+          if (stats.frames === 0) stats.startupPasses = stats.gpuPasses;
+          else stats.passesPerFrame = stats.gpuPasses - stats.lastPassCount;
+          stats.lastPassCount = stats.gpuPasses;
+          stats.frames++;
+        }
         if (name === 'u_time') { stats.firstTime ??= value; stats.time = value; }
         if (name === 'u_ptrActive') stats.reaction = Math.max(stats.reaction, Math.abs(value));
         if (name === 'u_scrollVel' || name === 'u_scroll') stats.scroll = Math.max(stats.scroll, Math.abs(value));
@@ -105,9 +117,13 @@ try {
     const stats = await waitFrames(before + 6);
     assert(stats.time > stats.firstTime, 'Ambient fluid animation must keep advancing');
     assert(await evaluate('window.scrollY > 0'), 'Page must still scroll');
+    console.log(`Render budget: ${stats.width}×${stats.height}, ${stats.passesPerFrame} GPU passes/frame, ${stats.startupPasses} before first frame.`);
     if (mobile) {
       assert.equal(stats.reaction, 0, 'Mobile fluid reacted to touch');
       assert.equal(stats.scroll, 0, 'Mobile fluid reacted to scroll');
+      assert(Math.max(stats.width, stats.height) <= 720, 'Mobile fluid has a too-large drawing buffer');
+      assert(stats.passesPerFrame <= 16, 'Mobile fluid has too many passes per frame');
+      assert(stats.startupPasses <= 180, 'Mobile fluid does too much work before the first frame');
     } else {
       assert(stats.reaction > 0, 'Desktop fluid must react to mouse');
       assert(stats.scroll > 0, 'Desktop fluid must react to scroll');
