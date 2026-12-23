@@ -19,6 +19,8 @@
   function initDarkroom() {
     const canvas = document.getElementById("darkroom-canvas");
     if (!canvas || prefersReducedMotion) return;
+    // On touch-first devices the darkroom is ambient; gestures belong to the page.
+    const ambientOnly = window.matchMedia("(pointer: coarse)");
 
     let tx = 0.5, ty = 0.45, cx = tx, cy = ty, scrollShift = 0, raf = null;
     let lastScrollY = window.scrollY;
@@ -39,6 +41,7 @@
     let lastWakeX = -2, lastWakeY = -2;
 
     window.addEventListener("pointermove", (e) => {
+      if (ambientOnly.matches) return;
       if (window.innerWidth && window.innerHeight) {
         const nx = Math.max(0, Math.min(1, e.clientX / window.innerWidth));
         const ny = Math.max(0, Math.min(1, 1.0 - e.clientY / window.innerHeight));
@@ -82,6 +85,7 @@
       const sy = window.scrollY;
       const dsy = sy - lastScrollY;
       lastScrollY = sy;
+      if (ambientOnly.matches) return;
       scrollShift = sy * 0.00045;
       scrollImpulse += (dsy / Math.max(1, window.innerHeight)) * 18.0;
       scrollImpulse = Math.max(-2.2, Math.min(2.2, scrollImpulse));
