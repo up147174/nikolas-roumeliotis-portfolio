@@ -86,13 +86,18 @@ button {
    Atmospheric Layers
    ========================================================================== */
 
-#darkroom-canvas {
+#darkroom-canvas,
+#darkroom-video {
   position: fixed;
   inset: 0;
   width: 100%;
   height: 100%;
   z-index: 0;
   pointer-events: none;
+}
+
+#darkroom-video {
+  object-fit: cover;
 }
 
 .film-grain {

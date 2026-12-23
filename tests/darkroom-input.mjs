@@ -84,6 +84,13 @@ try {
     }
     assert.fail(`Darkroom did not draw ${target} frames`);
   };
+  const waitFor = async (expression, message) => {
+    for (let i = 0; i < 100; i++) {
+      if (await evaluate(expression)) return;
+      await delay(100);
+    }
+    assert.fail(message);
+  };
   for (const mobile of [false, true]) {
     await cdp('Emulation.setDeviceMetricsOverride', { mobile, width: mobile ? 390 : 960, height: mobile ? 844 : 720, deviceScaleFactor: mobile ? 3 : 1 });
     await cdp('Emulation.setTouchEmulationEnabled', { enabled: mobile, maxTouchPoints: 1 });
@@ -94,42 +101,48 @@ try {
     for (let i = 0; i < 150 && !(await evaluate(ready)); i++) await delay(100);
     assert(await evaluate(ready), 'Test page did not navigate');
     assert.equal(await evaluate(`matchMedia('(pointer: coarse)').matches`), mobile);
-    await waitFrames(2);
+    await waitFor("!!document.getElementById('darkroom-video') || darkroomTest.frames > 0", 'Background did not start');
     assert.equal(await evaluate(`document.scrollingElement.scrollWidth === document.scrollingElement.clientWidth`), true, 'Horizontal page overflow');
     if (mobile) {
-      await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 45, y: 430 }] });
-      for (const x of [65, 110, 150]) await cdp('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x, y: 430 }] });
-      await waitFrames((await evaluate('darkroomTest.frames')) + 3);
-      await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-      // Some gestures are claimed by the browser before pointermove is delivered.
-      // Also exercise a delivered touch pointer to test the app's input guard.
-      await evaluate(`window.dispatchEvent(new PointerEvent('pointermove', { pointerType: 'touch', clientX: 150, clientY: 430 }))`);
-      await waitFrames((await evaluate('darkroomTest.frames')) + 3);
-      // A vertical swipe must still scroll via the browser, but must not steer the backdrop.
+      assert(await evaluate(`(() => {
+        const video = document.getElementById('darkroom-video');
+        return video instanceof HTMLVideoElement && video.muted && video.playsInline && video.loop && !video.controls && getComputedStyle(video).pointerEvents === 'none';
+      })()`), 'Mobile needs a non-interactive muted inline video that loops');
+      await waitFor("document.getElementById('darkroom-video').currentTime > 0.1", 'Mobile video did not autoplay');
+      assert.equal(await evaluate('darkroomTest.frames'), 0, 'Mobile must not run the fluid GPU simulation');
       await cdp('Input.dispatchTouchEvent', { type: 'touchStart', touchPoints: [{ x: 195, y: 730 }] });
       for (const y of [682, 610, 520, 430]) await cdp('Input.dispatchTouchEvent', { type: 'touchMove', touchPoints: [{ x: 195, y }] });
       await cdp('Input.dispatchTouchEvent', { type: 'touchEnd', touchPoints: [] });
-    } else {
-      for (const x of [160, 340, 620]) await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: 280 });
-      await evaluate("window.scrollTo({ top: 210, behavior: 'instant' })");
+      await waitFor('window.scrollY > 0', 'Mobile must still scroll');
+      const videoTime = "document.getElementById('darkroom-video')";
+      await evaluate(`${videoTime}.currentTime = ${videoTime}.duration - 0.25`);
+      await waitFor(`${videoTime}.currentTime > 1 && !${videoTime}.seeking`, 'Mobile video did not seek near the end');
+      await waitFor(`${videoTime}.currentTime < 1 && !${videoTime}.paused`, 'Mobile video did not wrap and keep playing');
+      console.log('Mobile: MP4 autoplays inline and loops; swiping scrolls the page; no WebGL simulation.');
+      continue;
     }
+    assert.equal(await evaluate("!!document.getElementById('darkroom-video')"), false, 'Desktop must not load a background video');
+    for (const x of [160, 340, 620]) await cdp('Input.dispatchMouseEvent', { type: 'mouseMoved', x, y: 280 });
+    await evaluate("window.scrollTo({ top: 210, behavior: 'instant' })");
     const before = await evaluate('darkroomTest.frames');
     const stats = await waitFrames(before + 6);
     assert(stats.time > stats.firstTime, 'Ambient fluid animation must keep advancing');
     assert(await evaluate('window.scrollY > 0'), 'Page must still scroll');
     console.log(`Render budget: ${stats.width}×${stats.height}, ${stats.passesPerFrame} GPU passes/frame, ${stats.startupPasses} before first frame.`);
-    if (mobile) {
-      assert.equal(stats.reaction, 0, 'Mobile fluid reacted to touch');
-      assert.equal(stats.scroll, 0, 'Mobile fluid reacted to scroll');
-      assert(Math.max(stats.width, stats.height) <= 720, 'Mobile fluid has a too-large drawing buffer');
-      assert(stats.passesPerFrame <= 16, 'Mobile fluid has too many passes per frame');
-      assert(stats.startupPasses <= 180, 'Mobile fluid does too much work before the first frame');
-    } else {
-      assert(stats.reaction > 0, 'Desktop fluid must react to mouse');
-      assert(stats.scroll > 0, 'Desktop fluid must react to scroll');
-    }
-    console.log(`${mobile ? 'Mobile' : 'Desktop'}: WebGL drew ${stats.frames} frames; pointer response ${stats.reaction}, scroll response ${stats.scroll}; page scrolls normally.`);
+    assert(stats.reaction > 0, 'Desktop fluid must react to mouse');
+    assert(stats.scroll > 0, 'Desktop fluid must react to scroll');
+    console.log(`Desktop: WebGL drew ${stats.frames} frames; pointer and scroll response intact.`);
   }
+  await cdp('Emulation.setEmulatedMedia', { features: [{ name: 'prefers-reduced-motion', value: 'reduce' }] });
+  const reduceTarget = new URL(url);
+  reduceTarget.searchParams.set('darkroom-test', 'reduced-motion');
+  await cdp('Page.navigate', { url: reduceTarget.href });
+  await waitFor(`location.href === ${JSON.stringify(reduceTarget.href)} && !!document.getElementById('darkroom-video')`, 'Mobile reduced-motion background did not load');
+  assert(await evaluate(`(() => {
+    const video = document.getElementById('darkroom-video');
+    return !!video.poster && !video.getAttribute('src') && !video.autoplay && darkroomTest.frames === 0;
+  })()`), 'Reduced motion must use only a static poster');
+  console.log('Mobile reduced motion: static poster only.');
 } finally {
   socket?.close();
   if (browser.exitCode === null) {

@@ -18,11 +18,26 @@
   /* 1. Reactive Darkroom — 2D WebGL Eulerian Navier-Stokes Crimson Smoke (+ fBM & 2D Fallbacks) */
   function initDarkroom() {
     const canvas = document.getElementById("darkroom-canvas");
-    if (!canvas || prefersReducedMotion) return;
-    // On touch-first devices the darkroom is ambient; gestures belong to the page.
+    if (!canvas) return;
     const ambientOnly = window.matchMedia("(pointer: coarse)");
-    const mobileRendering = ambientOnly.matches;
-    const mobileFrameInterval = 31; // ms; every other frame on a 60 Hz display
+    if (ambientOnly.matches) {
+      // Prerender the same fluid on mobile instead of running the WebGL solver.
+      const video = document.createElement("video");
+      video.id = "darkroom-video";
+      video.setAttribute("aria-hidden", "true");
+      video.poster = "./assets/darkroom-mobile-poster.jpg";
+      if (!prefersReducedMotion) {
+        video.defaultMuted = true;
+        video.muted = true;
+        video.playsInline = true;
+        video.loop = true;
+        video.autoplay = true;
+        video.src = "./assets/darkroom-mobile.mp4";
+      }
+      canvas.replaceWith(video);
+      return;
+    }
+    if (prefersReducedMotion) return;
 
     let tx = 0.5, ty = 0.45, cx = tx, cy = ty, scrollShift = 0, raf = null;
     let lastScrollY = window.scrollY;
@@ -744,15 +759,13 @@
           function initOrResizeTargets() {
             const winW = Math.max(2, window.innerWidth || 1280);
             const winH = Math.max(2, window.innerHeight || 720);
-            const displayScale = mobileRendering
-              ? Math.min(1, 720 / Math.max(winW, winH))
-              : Math.min(window.devicePixelRatio || 1, 1.5);
+            const displayScale = Math.min(window.devicePixelRatio || 1, 1.5);
             canvas.width = Math.max(2, Math.floor(winW * displayScale));
             canvas.height = Math.max(2, Math.floor(winH * displayScale));
             aspect = Math.max(0.1, canvas.width / canvas.height);
 
-            const simLong = mobileRendering ? 120 : winW < 768 ? 168 : 208;
-            const dyeLong = mobileRendering ? 160 : winW < 768 ? 208 : 256;
+            const simLong = winW < 768 ? 168 : 208;
+            const dyeLong = winW < 768 ? 208 : 256;
             const sDims = getGridDims(simLong);
             const dDims = getGridDims(dyeLong);
 
@@ -795,7 +808,7 @@
           const VEL_DISSIPATION = 1.65;
           const VORTICITY_STRENGTH = 4.2;
           const PRESSURE_CLEAR = 0.8;
-          const JACOBI_ITERATIONS = mobileRendering ? 7 : 12;
+          const JACOBI_ITERATIONS = 12;
 
           function stepFluid(dt, usePointer, seed) {
             simTime += dt;
@@ -901,8 +914,7 @@
           initOrResizeTargets();
 
           // Pre-warm so the very first frame displays full-strength, richly curled crimson plumes
-          const warmupSteps = mobileRendering ? 10 : 28;
-          for (let i = 0; i < warmupSteps; i++) {
+          for (let i = 0; i < 28; i++) {
             stepFluid(0.045, false, i === 0);
           }
           renderFluid();
@@ -914,12 +926,8 @@
               return;
             }
             const rawDt = (now - lastNow) * 0.001;
-            if (mobileRendering && now - lastNow < mobileFrameInterval) {
-              raf = requestAnimationFrame(drawFluid);
-              return;
-            }
             lastNow = now;
-            const dt = Number.isFinite(rawDt) && rawDt > 0 ? Math.min(rawDt, mobileRendering ? 0.05 : 0.033) : 0.016;
+            const dt = Number.isFinite(rawDt) && rawDt > 0 ? Math.min(rawDt, 0.033) : 0.016;
 
             if (hasPointer) {
               ptrPrevX = ptrCurrX;
@@ -1134,24 +1142,18 @@
         const wakeData = new Float32Array(WAKE_COUNT * 3);
 
         function resizeGL() {
-          const scale = mobileRendering ? Math.min(0.55, 720 / Math.max(window.innerWidth, window.innerHeight)) : 0.65;
+          const scale = 0.65;
           canvas.width = Math.max(2, Math.floor(window.innerWidth * scale));
           canvas.height = Math.max(2, Math.floor(window.innerHeight * scale));
           gl.viewport(0, 0, canvas.width, canvas.height);
         }
 
         const start = performance.now();
-        let lastDraw = -Infinity;
         function drawGL(now) {
           if (document.hidden) {
             raf = null;
             return;
           }
-          if (mobileRendering && now - lastDraw < mobileFrameInterval) {
-            raf = requestAnimationFrame(drawGL);
-            return;
-          }
-          lastDraw = now;
           cx += (tx - cx) * 0.1;
           cy += (ty - cy) * 0.1;
           for (let i = 0; i < WAKE_COUNT; i++) {
