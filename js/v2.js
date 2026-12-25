@@ -2,7 +2,7 @@
    NIKOLAS ROUMELIOTIS — Unified Cinema & Digital Art Engine
    - Reactive Darkroom Canvas
    - Showreel 24fps Timecode & Bracket Controls
-   - Work Gallery / Director Index Switcher, Filters, Hover Videos & Previews
+   - Work Gallery, Filters, Hover Videos & Previews
    - Project Detail Renderer & Darkroom Lightbox
    - Scroll-Spy, Timeline Progress, Copy Email & Athens Live Clock
    ========================================================================== */
@@ -1302,17 +1302,11 @@
     sync();
   }
 
-  /* 3. Work Gallery / Director Index Switcher, Filters & Previews */
+  /* 3. Work Gallery, Filters & Previews */
   function initWork() {
     const filterBtns = document.querySelectorAll("[data-filter]");
-    const viewBtns = document.querySelectorAll("[data-view]");
-    const collage = document.getElementById("collage-canvas");
-    const indexList = document.getElementById("v2-index-list");
     const collageItems = document.querySelectorAll(".collage-item[data-category]");
     const divider = document.getElementById("generative-divider");
-    const indexRows = document.querySelectorAll(".v2-index-row[data-category]");
-    const floatPreview = document.getElementById("cursor-preview-float");
-    const floatImg = floatPreview ? floatPreview.querySelector("img") : null;
 
     if (!filterBtns.length && !collageItems.length) return;
 
@@ -1331,21 +1325,6 @@
         const genGrid = document.querySelector(".generative-grid");
         if (genGrid) {
           genGrid.style.display = cat === "selected" ? "none" : "";
-        }
-        indexRows.forEach((row) => {
-          const show = cat === "all" || row.dataset.category === cat;
-          row.classList.toggle("is-hidden", !show);
-        });
-      });
-    });
-
-    viewBtns.forEach((btn) => {
-      btn.addEventListener("click", () => {
-        const view = btn.dataset.view;
-        viewBtns.forEach((b) => b.classList.toggle("is-active", b === btn));
-        if (collage && indexList) {
-          collage.classList.toggle("is-hidden", view === "index");
-          indexList.classList.toggle("is-active", view === "index");
         }
       });
     });
@@ -1396,43 +1375,6 @@
         { rootMargin: "0px 0px -6% 0px", threshold: 0.05 }
       );
       medias.forEach((m) => revObs.observe(m));
-    }
-
-    // Cursor-following floating image preview on Director Index rows
-    if (floatPreview && floatImg && isFinePointer) {
-      let fx = 0, fy = 0, tx = 0, ty = 0, active = false;
-
-      function animateFloat() {
-        if (active) {
-          fx += (tx - fx) * 0.14;
-          fy += (ty - fy) * 0.14;
-          floatPreview.style.transform = `translate3d(${fx}px, ${fy}px, 0) translate(-50%, -50%)`;
-        }
-        requestAnimationFrame(animateFloat);
-      }
-      requestAnimationFrame(animateFloat);
-
-      indexRows.forEach((row) => {
-        row.addEventListener("mouseenter", (e) => {
-          const src = row.dataset.image;
-          if (!src) return;
-          floatImg.src = src;
-          floatImg.alt = row.dataset.title || "";
-          tx = e.clientX + 120;
-          ty = e.clientY - 20;
-          if (!active) { fx = tx; fy = ty; }
-          active = true;
-          floatPreview.classList.add("is-visible");
-        });
-        row.addEventListener("pointermove", (e) => {
-          tx = Math.min(window.innerWidth - 190, e.clientX + 130);
-          ty = Math.max(120, Math.min(window.innerHeight - 120, e.clientY - 10));
-        });
-        row.addEventListener("mouseleave", () => {
-          active = false;
-          floatPreview.classList.remove("is-visible");
-        });
-      });
     }
   }
 

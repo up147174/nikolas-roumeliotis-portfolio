@@ -2,5 +2,5 @@
   <rect width="64" height="64" rx="12" fill="#060607"/>
   <rect x="6" y="6" width="52" height="52" rx="8" stroke="#EAE6DF" stroke-opacity="0.2" stroke-width="1.5"/>
   <path d="M19 45V19H24.2L38.6 37.8V19H44V45H39L24.4 25.9V45H19Z" fill="#EAE6DF"/>
-  <circle cx="48" cy="16" r="4" fill="#C81E25"/>
+  <g transform="translate(40 8) scale(.5)" stroke="#ed2c34" stroke-width="2.6" stroke-linecap="round">  <path transform="translate(0 0) rotate(0 16 16)" d="M17 6 C30 2 28 22 17 27 C4 32 0 14 13 6 C22 -2 34 15 24 25 C17 33 3 23 6 14 C9 2 27 5 28 16 C27 25 5 29 8 17 C10 7 27 5 23 13 C18 24 4 29 10 11 C14 -4 27 16 18 23 C10 35 9 7 17 9 C24 14 25 25 14 19 C3 15 17 12 28 10"/></g>
 </svg>

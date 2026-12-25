@@ -19,7 +19,7 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=DM+Sans:ital,opsz,wght@0,9..40,400;0,9..40,500;1,9..40,400&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./css/v2.css?v=mobile-loop-1">
+  <link rel="stylesheet" href="./css/v2.css?v=ink-1">
 </head>
 <body>
   <canvas id="darkroom-canvas" aria-hidden="true"></canvas>
@@ -52,7 +52,7 @@
 
         <h1 class="hero-giant-title">
           Cinema, <span class="dim">rhythm</span>
-          <span class="line-2">&amp; digital art<span class="period-accent">.</span></span>
+          <span class="line-2">&amp; digital art<span class="period-accent ink-stop">.</span></span>
         </h1>
 
         <div id="reel-frame" class="v2-reel-wrap" role="region" aria-label="Showreel video. Click or press Space to play or pause, M to toggle sound.">
@@ -104,10 +104,6 @@
             <button type="button" class="text-toggle-btn is-active" data-filter="all">All (09)</button>
             <button type="button" class="text-toggle-btn" data-filter="selected">Films / MV (06)</button>
             <button type="button" class="text-toggle-btn" data-filter="generative">Generative (03)</button>
-          </div>
-          <div class="text-filter-group" role="group" aria-label="Switch layout">
-            <button type="button" class="text-toggle-btn is-active" data-view="collage">Grid</button>
-            <button type="button" class="text-toggle-btn" data-view="index">Director Index</button>
           </div>
         </div>
 
@@ -237,68 +233,6 @@
             </a>
           </div>
         </div>
-
-        <!-- DIRECTOR INDEX WITH CURSOR-FOLLOWING PREVIEW -->
-        <div id="v2-index-list" class="v2-index-list" aria-label="Director project index">
-          <a class="v2-index-row" data-category="selected" data-image="./assets/klinon-asti-01.jpg" data-title="Klinon Asti" href="./project.html?film=klinon-asti">
-            <span class="mono" style="color: var(--text-faint);">01</span>
-            <span class="v2-index-title">Klinon Asti</span>
-            <span class="mono v2-index-role">Director · Film</span>
-            <span class="mono v2-index-year">WIP</span>
-          </a>
-          <a class="v2-index-row" data-category="selected" data-image="./assets/terra-01-clean.jpg" data-title="Terra Nova" href="./project.html?film=terra-nova">
-            <span class="mono" style="color: var(--text-faint);">02</span>
-            <span class="v2-index-title">Terra Nova</span>
-            <span class="mono v2-index-role">Co-director · Short film</span>
-            <span class="mono v2-index-year">2024</span>
-          </a>
-          <a class="v2-index-row" data-category="selected" data-image="./assets/disappear-01-clean.jpg" data-title="How to Disappear" href="./project.html?film=how-to-disappear">
-            <span class="mono" style="color: var(--text-faint);">03</span>
-            <span class="v2-index-title">How to Disappear</span>
-            <span class="mono v2-index-role">Editor · Short film</span>
-            <span class="mono v2-index-year">2025</span>
-          </a>
-          <a class="v2-index-row" data-category="selected" data-image="./assets/fee-01-clean.jpg" data-title="Fee Fi Fo Fum" href="./project.html?film=fee-fi-fo-fum">
-            <span class="mono" style="color: var(--text-faint);">04</span>
-            <span class="v2-index-title">Fee Fi Fo Fum</span>
-            <span class="mono v2-index-role">Editor · Short film</span>
-            <span class="mono v2-index-year">2024</span>
-          </a>
-          <a class="v2-index-row" data-category="selected" data-image="./assets/hasa-still-01-clean.jpg" data-title="HASA" href="./project.html?film=hasa">
-            <span class="mono" style="color: var(--text-faint);">05</span>
-            <span class="v2-index-title">HASA</span>
-            <span class="mono v2-index-role">Editor · Music video</span>
-            <span class="mono v2-index-year">2025</span>
-          </a>
-          <a class="v2-index-row" data-category="selected" data-image="./assets/apoplous-01.jpg" data-title="Apoplous" href="./project.html?film=apoplous">
-            <span class="mono" style="color: var(--text-faint);">06</span>
-            <span class="v2-index-title">Apoplous</span>
-            <span class="mono v2-index-role">Editor · Short film</span>
-            <span class="mono v2-index-year">SHORT</span>
-          </a>
-          <a class="v2-index-row" data-category="generative" data-image="./assets/zodiac-01.jpg" data-title="This Is the Zodiac Speaking — Part 1" href="./project.html?film=zodiac-speaking">
-            <span class="mono" style="color: var(--text-faint);">07</span>
-            <span class="v2-index-title">Zodiac Speaking</span>
-            <span class="mono v2-index-role">Director · AI reconstruction</span>
-            <span class="mono v2-index-year">2026</span>
-          </a>
-          <a class="v2-index-row" data-category="generative" data-image="./assets/triti-01.jpg" data-title="Triti" href="./project.html?film=triti">
-            <span class="mono" style="color: var(--text-faint);">08</span>
-            <span class="v2-index-title">Triti</span>
-            <span class="mono v2-index-role">Director · AI commercial</span>
-            <span class="mono v2-index-year">2026</span>
-          </a>
-          <a class="v2-index-row" data-category="generative" data-image="./assets/hush-01.jpg" data-title="Hush" href="./project.html?film=hush">
-            <span class="mono" style="color: var(--text-faint);">09</span>
-            <span class="v2-index-title">Hush</span>
-            <span class="mono v2-index-role">Director · AI commercial</span>
-            <span class="mono v2-index-year">2026</span>
-          </a>
-        </div>
-
-        <div id="cursor-preview-float" class="cursor-preview-float" aria-hidden="true">
-          <img src="./assets/terra-01-clean.jpg" alt="">
-        </div>
       </div>
     </section>
 
@@ -315,7 +249,7 @@
             <h2 class="v2-about-title">
               Images.<br>
               Rhythm.<br>
-              <span class="dim">Connection<span class="period-accent">.</span></span>
+              <span class="dim">Connection<span class="period-accent ink-stop">.</span></span>
             </h2>
             <figure class="v2-about-still">
               <div class="v2-about-still-frame">
@@ -426,7 +360,7 @@
     <section id="contact" class="v2-contact" aria-label="Contact">
       <div class="wrap">
         <span class="mono" style="color: var(--text-faint);"><span class="rec-dot" aria-hidden="true"></span>04 / OPEN FOR COLLABORATIONS</span>
-        <h2 class="v2-contact-title">Let’s make <span class="dim">something</span><span class="period-accent">.</span></h2>
+        <h2 class="v2-contact-title">Let’s make <span class="dim">something</span><span class="period-accent ink-stop">.</span></h2>
 
         <div class="v2-contact-grid">
           <div>
@@ -462,6 +396,6 @@
     </div>
   </footer>
 
-  <script src="./js/v2.js?v=mobile-loop-1" defer></script>
+  <script src="./js/v2.js?v=ink-1" defer></script>
 </body>
 </html>

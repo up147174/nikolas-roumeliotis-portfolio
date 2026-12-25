@@ -139,22 +139,39 @@ main {
   color: var(--accent-bright);
 }
 
-.rec-dot {
+/* Six ink studies × six frames; keep the centre anchored as the ink changes. */
+.ink-stop, .rec-dot, .v2-nav-link[aria-current="page"]::before {
   display: inline-block;
-  width: 6px;
-  height: 6px;
-  border-radius: 50%;
-  background: var(--accent-bright);
-  box-shadow: 0 0 10px rgba(237, 44, 52, 0.8);
-  margin-right: 9px;
+  flex: none;
+  width: 1.125rem;
+  height: 1.125rem;
+  margin-right: 7px;
   vertical-align: middle;
-  animation: rec-pulse 2.4s ease-in-out infinite;
+  background: var(--accent-bright);
+  mask: url('../assets/ink-ball.svg') 0 var(--ink-row, 0%) / 600% 600% no-repeat;
 }
-
-@keyframes rec-pulse {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.38; transform: scale(0.82); }
+.ink-stop {
+  width: .26em;
+  height: .26em;
+  margin: 0 0 0 .025em;
+  vertical-align: -.025em;
+  color: transparent;
+  line-height: 0;
+  --ink-row: 80%;
+  --ink-time: 860ms;
 }
+.v2-nav-link[aria-current="page"]::before { --ink-row: 20%; --ink-time: 920ms; }
+.mono .rec-dot { --ink-row: 40%; --ink-time: 790ms; }
+.hero-giant-title .ink-stop { --ink-row: 60%; --ink-time: 710ms; }
+.v2-contact-title .ink-stop { --ink-row: 100%; --ink-time: 970ms; }
+@media (prefers-reduced-motion: no-preference) {
+  .ink-stop, .rec-dot, .v2-nav-link[aria-current="page"]::before {
+    animation: ink-boil var(--ink-time, 750ms) steps(6, end) infinite;
+  }
+  .v2-nav-link[aria-current="page"]::before { animation-delay: -250ms; }
+  .mono .rec-dot { animation-delay: -500ms; }
+}
+@keyframes ink-boil { to { mask-position: 120% var(--ink-row, 0%); } }
 
 /* ==========================================================================
    Sticky Header & Top Timeline Progress (Clean Dark Scrim — No Smear Blur)
@@ -237,11 +254,9 @@ main {
 
 .v2-nav-link[aria-current="page"]::before {
   content: "";
-  width: 5px;
-  height: 5px;
-  border-radius: 50%;
-  background: var(--accent-bright);
-  margin-right: 7px;
+  width: .9375rem;
+  height: .9375rem;
+  margin-right: 5px;
 }
 
 section[id] {
@@ -685,83 +700,6 @@ section[id] {
   color: var(--text-dim);
 }
 
-/* Director Index View */
-.v2-index-list {
-  display: none;
-  flex-direction: column;
-  border-top: 1px solid var(--hairline);
-}
-
-.v2-index-list.is-active {
-  display: flex;
-}
-
-.v2-index-row {
-  display: grid;
-  grid-template-columns: 58px 1.6fr 1fr 90px;
-  align-items: baseline;
-  gap: 16px;
-  padding-block: clamp(18px, 2.4vw, 28px);
-  border-bottom: 1px solid var(--hairline);
-  transition: padding-left 0.35s var(--ease-expo);
-}
-
-.v2-index-row.is-hidden {
-  display: none;
-}
-
-.v2-index-row:hover {
-  padding-left: 16px;
-}
-
-.v2-index-title {
-  font-family: var(--font-display);
-  font-size: clamp(2rem, 4.4vw, 4.4rem);
-  font-weight: 700;
-  line-height: 0.9;
-  text-transform: uppercase;
-  color: var(--text);
-  transition: color 0.2s ease;
-}
-
-.v2-index-row:hover .v2-index-title {
-  color: var(--accent-bright);
-}
-
-.v2-index-role {
-  color: var(--text-dim);
-}
-
-.v2-index-year {
-  text-align: right;
-  color: var(--text-faint);
-}
-
-.cursor-preview-float {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 340px;
-  aspect-ratio: 16 / 9;
-  pointer-events: none;
-  z-index: 80;
-  overflow: hidden;
-  opacity: 0;
-  transform: translate(-50%, -50%);
-  transition: opacity 0.22s ease;
-  box-shadow: 0 28px 72px rgba(0, 0, 0, 0.8);
-}
-
-.cursor-preview-float.is-visible {
-  opacity: 1;
-}
-
-.cursor-preview-float img {
-  width: 100%;
-  height: 100%;
-  object-fit: cover;
-}
-
 /* ==========================================================================
    02 / ABOUT
    ========================================================================== */
@@ -780,6 +718,7 @@ section[id] {
 }
 
 .v2-about-left {
+  container-type: inline-size;
   grid-column: 1 / 6;
 }
 
@@ -792,12 +731,14 @@ section[id] {
   margin: 0 0 clamp(24px, 3.2vw, 38px);
   font-family: var(--font-display);
   font-size: clamp(3.6rem, 8.2vw, 8.2rem);
+  font-size: min(20.3cqi, clamp(3.6rem, 8.2vw, 8.2rem));
   font-weight: 700;
   line-height: 0.85;
   text-transform: uppercase;
 }
 
 .v2-about-title .dim {
+  white-space: nowrap;
   display: block;
   color: var(--text-dim);
 }
@@ -1260,15 +1201,6 @@ section[id] {
   .v2-about-right {
     grid-column: 1 / 13;
     padding-top: 0;
-  }
-
-  .v2-index-row {
-    grid-template-columns: 44px 1fr auto;
-  }
-
-  .v2-index-role,
-  .cursor-preview-float {
-    display: none;
   }
 }
 
